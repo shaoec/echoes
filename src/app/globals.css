@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-primary: #080510;
+  --color-bg-secondary: #0e0a18;
+  --color-bg-card: #160f24;
+  --color-border: #2a1f3d;
+  --color-text-primary: #ede8f0;
+  --color-text-secondary: #9890a4;
+  --color-text-muted: #6b6478;
+  --color-accent: #c084fc;
+  --color-accent-warm: #d4a574;
+  --color-accent-glow: rgba(192, 132, 252, 0.2);
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* ═══════════════ KIROWEEN HAUNTED EFFECTS ═══════════════ */
+
+/* Floating ghost particles */
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+.ghost-particles::before,
+.ghost-particles::after {
+  content: "";
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: rgba(192, 132, 252, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ghost-particles::before {
+  left: 15%;
+  animation: float-up 12s ease-in-out infinite;
+  box-shadow:
+    0 0 6px 2px rgba(192, 132, 252, 0.15),
+    80vw 20vh 4px 1px rgba(192, 132, 252, 0.1),
+    30vw 60vh 3px 1px rgba(168, 85, 247, 0.12),
+    65vw 40vh 5px 2px rgba(139, 92, 246, 0.1),
+    45vw 80vh 3px 1px rgba(192, 132, 252, 0.08);
+}
+
+.ghost-particles::after {
+  right: 20%;
+  animation: float-up 15s ease-in-out 3s infinite;
+  box-shadow:
+    0 0 6px 2px rgba(168, 85, 247, 0.12),
+    -50vw 30vh 4px 1px rgba(192, 132, 252, 0.1),
+    -20vw 70vh 3px 1px rgba(139, 92, 246, 0.08);
+}
+
+/* Fog overlay */
+@keyframes drift-fog {
+  0% { transform: translateX(-10%) translateY(0); opacity: 0.03; }
+  50% { transform: translateX(5%) translateY(-3%); opacity: 0.06; }
+  100% { transform: translateX(-10%) translateY(0); opacity: 0.03; }
+}
+
+.fog-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(100, 60, 160, 0.08) 0%, transparent 70%);
+  animation: drift-fog 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Candle flicker */
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.7; transform: scale(1) rotate(-1deg); text-shadow: 0 0 10px rgba(255, 170, 50, 0.5); }
+  25% { opacity: 1; transform: scale(1.05) rotate(0.5deg); text-shadow: 0 0 20px rgba(255, 170, 50, 0.8); }
+  50% { opacity: 0.85; transform: scale(0.98) rotate(-0.5deg); text-shadow: 0 0 15px rgba(255, 170, 50, 0.6); }
+  75% { opacity: 0.95; transform: scale(1.02) rotate(1deg); text-shadow: 0 0 25px rgba(255, 170, 50, 0.7); }
+}
+
+.candle-glow {
+  animation: candle-flicker 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Portrait breathing animation */
+@keyframes portrait-breathe {
+  0%, 100% { transform: scale(1); filter: brightness(1) saturate(0.9); }
+  50% { transform: scale(1.005); filter: brightness(1.05) saturate(1); }
+}
+
+.portrait-alive {
+  animation: portrait-breathe 4s ease-in-out infinite;
+}
+
+/* Gothic frame */
+.portrait-frame {
+  border: 3px solid #3d2a55;
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.15),
+    0 0 60px rgba(139, 92, 246, 0.05),
+    inset 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+}
+
+/* Haunted glow on hover */
+.haunt-hover {
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.haunt-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.2), 0 0 0 1px rgba(139, 92, 246, 0.1);
+}
+
+/* Eerie text glow */
+.eerie-text {
+  text-shadow: 0 0 10px rgba(192, 132, 252, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+/* Pulsing orb */
+@keyframes pulse-orb {
+  0%, 100% { box-shadow: 0 0 5px rgba(192, 132, 252, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(192, 132, 252, 0.6), 0 0 40px rgba(139, 92, 246, 0.2); }
+}
+
+.pulse-orb {
+  animation: pulse-orb 3s ease-in-out infinite;
+}
+
+/* Theme-specific accent colors */
+.theme-wedding { --theme-color: #d4a574; --theme-glow: rgba(212, 165, 116, 0.2); }
+.theme-bedtime-story { --theme-color: #7c3aed; --theme-glow: rgba(124, 58, 237, 0.2); }
+.theme-birthday { --theme-color: #f59e0b; --theme-glow: rgba(245, 158, 11, 0.2); }
+.theme-memorial { --theme-color: #64748b; --theme-glow: rgba(100, 116, 139, 0.2); }
+.theme-lullaby { --theme-color: #818cf8; --theme-glow: rgba(129, 140, 248, 0.2); }
+.theme-graduation { --theme-color: #10b981; --theme-glow: rgba(16, 185, 129, 0.2); }
+.theme-comfort { --theme-color: #f97316; --theme-glow: rgba(249, 115, 22, 0.2); }
+.theme-legacy-letter { --theme-color: #0ea5e9; --theme-glow: rgba(14, 165, 233, 0.2); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb { background: #2a1f3d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d2a55; }

@@ -1,0 +1,30 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Type-check on save",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd /Applications/code/echoes && npx tsc --noEmit --pretty 2>&1 | head -20"
+      }
+    },
+    {
+      "name": "Validate API schemas after task",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "Check that all API routes in src/app/api/ return properly typed responses. Ensure error responses include descriptive messages and proper HTTP status codes."
+      }
+    },
+    {
+      "name": "Verify consent flow after task",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "Verify that the voice cloning pipeline includes a consent validation step before any processing. The ConsentFlow component must be rendered before the Create button is clickable."
+      }
+    }
+  ]
+}

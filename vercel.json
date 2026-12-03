@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "src/app/api/video/generate/route.ts": {
+      "maxDuration": 150
+    }
+  }
+}
